@@ -179,3 +179,55 @@ body.locked { overflow: hidden; height: 100svh; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes petalFloat { 0%,100% { transform: translateY(0) rotate(0deg); opacity: 0.25; } 50% { transform: translateY(-48px) rotate(28deg); opacity: 0.82; } }
 @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* ===== SIGNATURE TEMA 01 DASAR: ORGANIC BOTANICAL RINGAN ===== */
+.cover {
+  background-color: #ecf0e6;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%234d5e45' stroke-opacity='0.14' stroke-width='1.3'%3E%3Cpath d='M0,42 C20,18 64,66 84,42'/%3E%3Cellipse cx='24' cy='31' rx='8' ry='4' transform='rotate(-28 24 31)' fill='%234d5e45' fill-opacity='0.06'/%3E%3Cellipse cx='60' cy='53' rx='8' ry='4' transform='rotate(-28 60 53)' fill='%23c1a163' fill-opacity='0.09'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, #f4f6f0 0%, #e5ebde 100%);
+  background-size: 84px 84px, 100% 100%;
+}
+.cover-card.bot-frame {
+  border-radius: 180px 180px 28px 28px;
+  border: 2px solid #4d5e45;
+  padding: 40px 24px 28px;
+  background-color: rgba(255,253,248,0.95);
+  box-shadow: inset 0 0 0 5px #fffdf8, inset 0 0 0 6.5px rgba(193,161,99,0.72), 0 18px 42px rgba(44,56,39,0.16);
+}
+.b-crest {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: #fffdf8; color: #4d5e45; font-size: 18px; padding: 0 9px; line-height: 1;
+  border-radius: 99px; border: 1px solid rgba(193,161,99,0.65);
+}
+.cover-oval, .oval-portrait {
+  padding: 7px;
+  border: 1.5px solid #4d5e45;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23e8ede2'/%3E%3Cpath d='M12,2 C16,7 16,17 12,22 C8,17 8,7 12,2 Z' fill='%234d5e45' fill-opacity='0.24'/%3E%3Cpath d='M2,12 C7,8 17,8 22,12 C17,16 7,16 2,12 Z' fill='%23c1a163' fill-opacity='0.34'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%234d5e45' fill-opacity='0.45'/%3E%3C/svg%3E");
+  background-size: 16px 16px;
+  box-shadow: inset 0 0 0 2px #fffdf8;
+}
+.ev-card {
+  border-radius: 28px 8px 28px 8px;
+  border: 1.5px solid #4d5e45;
+  box-shadow: inset 0 0 0 4px #fffdf8, inset 0 0 0 5.5px rgba(193,161,99,0.62), 0 14px 32px rgba(44,56,39,0.12);
+}
+.gift-wrap { border-radius: 28px; border: 1.5px solid rgba(230,213,178,0.6); }
+
+/* ===== GALERI 1 FOTO (PAKET DASAR) ===== */
+.gallery-1 { display: flex; justify-content: center; margin-top: 18px; }
+.g-frame {
+  width: 100%; max-width: 280px;
+  background: var(--paper); padding: 8px; border: 1.5px solid #4d5e45;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23e8ede2'/%3E%3Cpath d='M12,2 C16,7 16,17 12,22 C8,17 8,7 12,2 Z' fill='%234d5e45' fill-opacity='0.24'/%3E%3Cpath d='M2,12 C7,8 17,8 22,12 C17,16 7,16 2,12 Z' fill='%23c1a163' fill-opacity='0.34'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%234d5e45' fill-opacity='0.45'/%3E%3C/svg%3E");
+  background-size: 16px 16px;
+  box-shadow: inset 0 0 0 2px #fffdf8, 0 14px 30px rgba(44,56,39,0.14);
+  cursor: pointer; overflow: hidden; border-radius: 150px 150px 20px 20px;
+}
+.g-frame img { width: 100%; height: 320px; object-fit: cover; display: block; border-radius: 142px 142px 14px 14px; }
+
+.lb { position: fixed; inset: 0; background: rgba(15,20,14,0.92); z-index: 200; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+.lb.open { display: flex; }
+.lb img { max-width: 100%; max-height: 76svh; border-radius: 12px; border: 1.5px solid var(--gold); }
+.lb p { color: #fffaf0; font-size: 12.5px; margin-top: 10px; }
+.lb-x { position: absolute; top: 18px; right: 18px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--gold); background: transparent; color: #fff; font-size: 22px; }

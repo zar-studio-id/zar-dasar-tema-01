@@ -72,11 +72,9 @@ window.DASAR_CONFIG = {
     }
   ],
 
-  // 3 BINGKAI FOTO GALERI PAKET DASAR
+  // 1 FOTO GALERI PAKET DASAR
   gallery: [
-    { src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80", frame: "arch wide", caption: "Momen I" },
-    { src: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80", frame: "rect", caption: "Momen II" },
-    { src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80", frame: "rect", caption: "Momen III" }
+    { src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80", frame: "arch single", caption: "Momen Bahagia" }
   ],
 
   gifts: [

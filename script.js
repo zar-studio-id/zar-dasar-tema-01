@@ -72,7 +72,7 @@
     )
     .join("");
 
-  // Galeri 3 Bingkai + Lightbox
+  // Galeri 1 Foto + Lightbox
   if (Array.isArray(cfg.gallery) && $("galleryGrid")) {
     $("galleryGrid").innerHTML = cfg.gallery
       .map(
