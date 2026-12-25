@@ -18,21 +18,22 @@ window.DASAR_CONFIG = {
   demoMode: true,
 
   couple: {
-    monogram: "F&L",
-    shortTitle: "Farhan & Laila",
+    monogram: "P&W",
+    shortTitle: "Pria & Wanita",
     dateDisplay: "18 . 07 . 2027",
+    fullDateDisplay: "Minggu, 18 Juli 2027",
     targetDateISO: "2027-07-18T09:00:00+07:00",
     coverPhoto: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80",
     bride: {
-      nick: "Laila",
-      fullName: "Laila Nur Aini",
-      childOrder: "Putri Pertama dari Bapak Ahmad & Ibu Siti",
+      nick: "Nama Wanita",
+      fullName: "Nama Lengkap Mempelai Wanita",
+      childOrder: "Putri dari Bapak Nama Ayah & Ibu Nama Ibu",
       photo: "https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=600&q=80"
     },
     groom: {
-      nick: "Farhan",
-      fullName: "Farhan Malik Hakim",
-      childOrder: "Putra Pertama dari Bapak Hasan & Ibu Aminah",
+      nick: "Nama Pria",
+      fullName: "Nama Lengkap Mempelai Pria",
+      childOrder: "Putra dari Bapak Nama Ayah & Ibu Nama Ibu",
       photo: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80"
     }
   },
@@ -56,8 +57,8 @@ window.DASAR_CONFIG = {
       dateNum: "18",
       monthYear: "Juli 2027",
       time: "09:00 WIB - Selesai",
-      venue: "Masjid Al-Ikhlas Bandar Lampung",
-      address: "Jl. Pangeran Antasari, Bandar Lampung, Lampung",
+      venue: "Nama Gedung / Lokasi Akad",
+      address: "Alamat Lengkap Lokasi Acara",
       mapUrl: "https://maps.google.com/?q=Bandar+Lampung"
     },
     {
@@ -66,20 +67,16 @@ window.DASAR_CONFIG = {
       dateNum: "18",
       monthYear: "Juli 2027",
       time: "11:00 WIB - Selesai",
-      venue: "Aula Serbaguna Bandar Lampung",
-      address: "Jl. Pangeran Antasari, Bandar Lampung, Lampung",
+      venue: "Nama Gedung / Lokasi Resepsi",
+      address: "Alamat Lengkap Lokasi Acara",
       mapUrl: "https://maps.google.com/?q=Bandar+Lampung"
     }
   ],
 
-  // 1 FOTO GALERI PAKET DASAR
+  // 2 FOTO GALERI PAKET DASAR
   gallery: [
-    { src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80", frame: "arch single", caption: "Momen Bahagia" }
-  ],
-
-  gifts: [
-    { bank: "BCA", accountNumber: "1234567890", accountName: "Farhan Malik Hakim" },
-    { bank: "DANA", accountNumber: "085709141350", accountName: "Laila Nur Aini" }
+    { src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80", frame: "arch", caption: "Momen I" },
+    { src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80", frame: "arch", caption: "Momen II" }
   ],
 
   rsvpEndpoint: "https://sheetdb.io/api/v1/7t3g53jyyqrte",
@@ -88,7 +85,7 @@ window.DASAR_CONFIG = {
     {
       name: "ZAR STUDIO",
       attendance: "Hadir",
-      message: "Selamat menempuh hidup baru Farhan & Laila. Semoga sakinah, mawaddah, warahmah!",
+      message: "Selamat menempuh hidup baru. Semoga sakinah, mawaddah, warahmah!",
       time: "Baru saja"
     }
   ]

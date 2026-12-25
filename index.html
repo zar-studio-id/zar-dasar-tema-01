@@ -4,12 +4,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Farhan &amp; Laila — Paket Dasar | ZAR STUDIO</title>
+  <title>Pria &amp; Wanita — Paket Dasar | ZAR STUDIO</title>
   <meta name="description" content="Undangan Digital Ringan Paket Dasar — ZAR STUDIO" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body class="locked">
   <div class="shell">
@@ -19,12 +19,12 @@
       <div class="cover-bg-shadow" data-layer="background" aria-hidden="true"></div>
       <div class="cover-card bot-frame">
         <span class="b-crest" aria-hidden="true">❧</span>
-        <div class="monogram c-stagger c-d1" id="coverMonogram">F&amp;L</div>
+        <div class="monogram c-stagger c-d1" id="coverMonogram">P&amp;W</div>
         <p class="eyebrow c-stagger c-d2">THE WEDDING OF</p>
         <div class="cover-oval c-stagger c-d3">
           <img id="coverPhoto" src="" alt="Foto Mempelai" />
         </div>
-        <h1 class="cover-title c-stagger c-d4" id="coverTitle">Farhan &amp; Laila</h1>
+        <h1 class="cover-title c-stagger c-d4" id="coverTitle">Pria &amp; Wanita</h1>
         <p class="dear c-stagger c-d5">Kepada Yth.</p>
         <p class="guest c-stagger c-d5" id="guestName">Nama Tamu</p>
         <button class="btn-main c-stagger c-d6" id="openBtn" type="button">Buka Undangan</button>
@@ -42,9 +42,9 @@
           <b class="petal p3"></b>
         </div>
         <div class="hero-card">
-          <div class="monogram small" id="heroMonogram">F&amp;L</div>
+          <div class="monogram small" id="heroMonogram">P&amp;W</div>
           <p class="eyebrow">THE WEDDING OF</p>
-          <h2 class="hero-names" id="heroNames">Farhan &amp; Laila</h2>
+          <h2 class="hero-names" id="heroNames">Pria &amp; Wanita</h2>
           <p class="hero-date" id="heroDate">18 . 07 . 2027</p>
           <button class="btn-outline-sm" id="heroSaveBtn" type="button">Save The Date</button>
         </div>
@@ -94,12 +94,7 @@
         <div class="band-inner">
           <p class="eyebrow light anim reveal-rise">SAVE THE DATE</p>
           <h2 class="serif-title light anim reveal-rise d1">Menuju Hari Bahagia</h2>
-          <div class="cd-row">
-            <div class="cd-item anim reveal-pop d1"><strong id="cdD">00</strong><span>Hari</span></div>
-            <div class="cd-item anim reveal-pop d2"><strong id="cdH">00</strong><span>Jam</span></div>
-            <div class="cd-item anim reveal-pop d3"><strong id="cdM">00</strong><span>Menit</span></div>
-            <div class="cd-item anim reveal-pop d4"><strong id="cdS">00</strong><span>Detik</span></div>
-          </div>
+          <p class="static-date anim reveal-rise d2" id="staticDate">Minggu, 18 Juli 2027</p>
         </div>
       </section>
 
@@ -108,26 +103,13 @@
         <div class="events-stack band-inner" id="eventsStack"></div>
       </section>
 
-      <!-- ===== GALERI 1 FOTO ===== -->
+      <!-- ===== GALERI 2 FOTO ===== -->
       <section class="band band-cream" id="gallerySection">
         <div class="band-inner">
           <p class="eyebrow anim reveal-rise">MOMEN ABADI</p>
           <h2 class="serif-title anim reveal-rise d1">Our Gallery</h2>
-          <p class="lead anim reveal-rise d2">Satu potret kenangan menuju hari istimewa. Ketuk foto untuk memperbesar.</p>
-          <div class="gallery-1" id="galleryGrid"></div>
-        </div>
-      </section>
-
-      <!-- ===== WEDDING GIFT ===== -->
-      <section class="band band-dark">
-        <div class="gift-wrap band-inner anim reveal-rise">
-          <p class="eyebrow light">TANDA KASIH</p>
-          <h2 class="serif-title light">Wedding Gift</h2>
-          <p class="lead light">Doa restu Anda merupakan karunia terindah bagi kami. Jika ingin memberi tanda kasih, Anda dapat menyampaikannya secara cashless.</p>
-          <button class="btn-gold" id="giftBtn" type="button">Buka Amplop Digital</button>
-          <div class="gift-drawer" id="giftDrawer">
-            <div id="giftList"></div>
-          </div>
+          <p class="lead anim reveal-rise d2">Dua potret kenangan menuju hari istimewa. Ketuk foto untuk memperbesar.</p>
+          <div class="gallery-2" id="galleryGrid"></div>
         </div>
       </section>
 
@@ -136,8 +118,6 @@
         <div class="wishes-card band-inner anim reveal-rise">
           <p class="eyebrow">BUKU TAMU</p>
           <h2 class="serif-title">Wishes &amp; RSVP</h2>
-          <div class="stat-row">
-            <div class="stat ok"><strong id="cHadir">0</strong><span>Hadir</span></div>
             <div class="stat no"><strong id="cTidak">0</strong><span>Tidak Hadir</span></div>
           </div>
           <form class="w-form" id="rsvpForm">
@@ -157,7 +137,7 @@
       <section class="band band-closing">
         <div class="band-inner anim reveal-rise">
           <p class="lead">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.</p>
-          <h2 class="closing-names" id="closingTitle">Farhan &amp; Laila</h2>
+          <h2 class="closing-names" id="closingTitle">Pria &amp; Wanita</h2>
           <footer class="brand-foot">
             Crafted with ❤ by <a id="brandHome" target="_blank" rel="noopener noreferrer">ZAR STUDIO</a> •
             <a id="brandIg" target="_blank" rel="noopener noreferrer">@zar.studio.id</a> •
@@ -178,7 +158,7 @@
     <div class="toast" id="toast">Tersalin</div>
   </div>
 
-  <script src="config.js"></script>
-  <script src="script.js"></script>
+  <script src="config.js?v=3"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

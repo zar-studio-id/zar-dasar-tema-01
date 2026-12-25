@@ -11,12 +11,6 @@
     showToast._t = setTimeout(() => t.classList.remove("show"), 2200);
   }
 
-  function copyText(val, label) {
-    navigator.clipboard?.writeText(val).then(
-      () => showToast(`${label} disalin`),
-      () => showToast(val)
-    );
-  }
 
   const toParam = new URLSearchParams(window.location.search).get("to");
   $("guestName").textContent = toParam || "Nama Tamu";
@@ -28,6 +22,7 @@
   $("heroNames").textContent = cfg.couple.shortTitle;
   $("closingTitle").textContent = cfg.couple.shortTitle;
   $("heroDate").textContent = cfg.couple.dateDisplay;
+  if ($("staticDate")) $("staticDate").textContent = cfg.couple.fullDateDisplay || "Minggu, 18 Juli 2027";
 
   $("coverPhoto").src = cfg.couple.coverPhoto;
   $("quoteText").textContent = cfg.quote.text;
@@ -97,25 +92,6 @@
     });
   }
 
-  $("giftList").innerHTML = cfg.gifts
-    .map(
-      (g) => `
-      <div class="gift-card">
-        <div class="gc-top">
-          <strong>${g.bank}</strong>
-          <button class="copy-btn" type="button" data-copy="${g.accountNumber}" data-label="${g.bank}">Copy</button>
-        </div>
-        <div style="font-size:15px;font-weight:700;letter-spacing:0.06em;">${g.accountNumber}</div>
-        <div style="font-size:12px;color:#656e5f;">a.n. ${g.accountName}</div>
-      </div>`
-    )
-    .join("");
-
-  $("giftBtn").addEventListener("click", () => $("giftDrawer").classList.toggle("open"));
-  document.addEventListener("click", (e) => {
-    const b = e.target.closest(".copy-btn");
-    if (b) copyText(b.dataset.copy, b.dataset.label);
-  });
   $("heroSaveBtn").addEventListener("click", () => $("saveDateSection").scrollIntoView({ behavior: "smooth" }));
 
   const audio = $("bgAudio");
@@ -166,18 +142,8 @@
   );
   document.querySelectorAll(".anim").forEach((el) => io.observe(el));
 
-  const targetMs = new Date(cfg.couple.targetDateISO).getTime();
-  function cdTick() {
-    const diff = Math.max(0, targetMs - Date.now());
-    $("cdD").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
-    $("cdH").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
-    $("cdM").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
-    $("cdS").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
-  }
-  cdTick();
-  setInterval(cdTick, 1000);
 
-  const STORE = "zar_dasar_repo_wishes_v1";
+  const STORE = "zar_dasar_repo_wishes_v2";
   const isDemo = Boolean(cfg.demoMode);
   let wishes = [];
   try {
@@ -192,8 +158,6 @@
   }
 
   function renderWishes() {
-    $("cHadir").textContent = wishes.filter((w) => w.attendance === "Hadir").length;
-    $("cTidak").textContent = wishes.filter((w) => w.attendance === "Tidak Hadir").length;
     $("wList").innerHTML = wishes
       .map(
         (w) => `
