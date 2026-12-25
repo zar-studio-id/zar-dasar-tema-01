@@ -13,10 +13,6 @@ window.DASAR_CONFIG = {
     email: "zakialfaridho7@gmail.com"
   },
 
-  // MODE DEMO: true = ucapan hanya simulasi lokal di browser (tidak kirim ke SheetDB)
-  // Ubah ke false saat membuat undangan asli untuk klien agar RSVP berjalan real-time
-  demoMode: true,
-
   couple: {
     monogram: "P&W",
     shortTitle: "Pria & Wanita",
@@ -79,14 +75,10 @@ window.DASAR_CONFIG = {
     { src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80", frame: "arch", caption: "Momen II" }
   ],
 
-  rsvpEndpoint: "https://sheetdb.io/api/v1/7t3g53jyyqrte",
-
-  initialWishes: [
-    {
-      name: "ZAR STUDIO",
-      attendance: "Hadir",
-      message: "Selamat menempuh hidup baru. Semoga sakinah, mawaddah, warahmah!",
-      time: "Baru saja"
-    }
-  ]
+  // WEDDING GIFT PAKET DASAR (1 nomor rekening saja)
+  gift: {
+    bank: "Nama Bank (Contoh)",
+    number: "Contoh Nomor Rekening",
+    owner: "Nama Pemilik Rekening"
+  }
 };

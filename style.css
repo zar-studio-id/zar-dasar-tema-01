@@ -239,9 +239,72 @@ body.locked { overflow: hidden; height: 100svh; }
   font-family: var(--serif); font-size: 20px; font-weight: 600;
   letter-spacing: 0.06em; color: #fffaf0; background: rgba(255,255,255,0.06);
 }
-/* Paket Dasar: animasi masuk cukup fade-in ringan (tanpa gerak zoom/pop 2.5D) */
-.anim { transform: none !important; opacity: 0; transition: opacity 0.65s ease !important; }
-.anim.in { opacity: 1; }
+/* Paket Dasar: animasi ringan 60fps (border awal + foto muncul dari bawah/samping) */
+.cover-card.bot-frame {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  border-color: rgba(77, 94, 69, 0.12);
+  box-shadow: inset 0 0 0 5px rgba(255,253,248,0), inset 0 0 0 6.5px rgba(193,161,99,0), 0 18px 42px rgba(44,56,39,0.08);
+  animation: coverBorderIn 1s var(--ease) 0.05s forwards;
+  backface-visibility: hidden;
+}
+.cover-card.bot-frame .b-crest {
+  opacity: 0;
+  transform: translateX(-50%) translate3d(0, -8px, 0);
+  animation: crestIn 0.7s var(--ease) 0.35s forwards;
+}
+.cover-oval {
+  position: relative;
+}
+.anim {
+  opacity: 0;
+  transition: opacity 0.75s ease, transform 0.85s var(--ease);
+  backface-visibility: hidden;
+}
+.reveal-rise { transform: translate3d(0, 24px, 0); }
+.reveal-photo-up { transform: translate3d(0, 30px, 0); }
+.reveal-left { transform: translate3d(-26px, 0, 0); }
+.reveal-right { transform: translate3d(26px, 0, 0); }
+.reveal-zoom { transform: translate3d(0, 22px, 0); }
+.reveal-pop { transform: translate3d(0, 16px, 0); }
+.anim.in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Border tipis muncul lembut pada kartu acara saat discroll masuk */
+.ev-card.anim {
+  border-color: rgba(77, 94, 69, 0.18);
+  transition: opacity 0.75s ease, transform 0.85s var(--ease), border-color 0.9s ease 0.15s;
+}
+.ev-card.anim.in {
+  border-color: #4d5e45;
+}
+
+@keyframes coverBorderIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    border-color: rgba(77, 94, 69, 0.12);
+    box-shadow: inset 0 0 0 5px rgba(255,253,248,0), inset 0 0 0 6.5px rgba(193,161,99,0), 0 18px 42px rgba(44,56,39,0.08);
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    border-color: rgba(77, 94, 69, 0.6);
+    box-shadow: inset 0 0 0 5px rgba(255,253,248,0.85), inset 0 0 0 6.5px rgba(193,161,99,0.35), 0 18px 42px rgba(44,56,39,0.12);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    border-color: #4d5e45;
+    box-shadow: inset 0 0 0 5px #fffdf8, inset 0 0 0 6.5px rgba(193,161,99,0.72), 0 18px 42px rgba(44,56,39,0.16);
+  }
+}
+@keyframes crestIn {
+  from { opacity: 0; transform: translateX(-50%) translate3d(0, -8px, 0); }
+  to { opacity: 1; transform: translateX(-50%) translate3d(0, 0, 0); }
+}
 
 /* Paket Dasar: galeri 2 foto simetris berdampingan */
 .gallery-2 {

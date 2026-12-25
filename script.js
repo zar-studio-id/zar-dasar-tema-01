@@ -67,12 +67,12 @@
     )
     .join("");
 
-  // Galeri 1 Foto + Lightbox
+  // Galeri 2 Foto + Lightbox
   if (Array.isArray(cfg.gallery) && $("galleryGrid")) {
     $("galleryGrid").innerHTML = cfg.gallery
       .map(
         (g, idx) => `
-        <div class="g-frame ${g.frame || "rect"} anim reveal-zoom" data-idx="${idx}" style="transition-delay:${idx * 100}ms">
+        <div class="g-frame ${g.frame || "rect"} anim ${idx % 2 === 0 ? "reveal-left" : "reveal-right"}" data-idx="${idx}" style="transition-delay:${idx * 120}ms">
           <img src="${g.src}" alt="${g.caption || `Foto ${idx + 1}`}" loading="lazy" />
         </div>`
       )
@@ -143,77 +143,36 @@
   document.querySelectorAll(".anim").forEach((el) => io.observe(el));
 
 
-  const STORE = "zar_dasar_repo_wishes_v2";
-  const isDemo = Boolean(cfg.demoMode);
-  let wishes = [];
-  try {
-    const s = JSON.parse(localStorage.getItem(STORE) || "null");
-    wishes = Array.isArray(s) && s.length ? s : [...cfg.initialWishes];
-  } catch {
-    wishes = [...cfg.initialWishes];
+  // Wedding Gift (1 Nomor Rekening)
+  const giftDrawer = $("giftDrawer");
+  const giftToggle = $("giftToggle");
+  if (cfg.gift && giftDrawer && giftToggle) {
+    giftDrawer.innerHTML = `
+      <div class="gift-card">
+        <div class="gc-top">
+          <strong>${cfg.gift.bank}</strong>
+          <button class="copy-btn" type="button" id="copyAccBtn">Salin</button>
+        </div>
+        <p style="font-family:var(--serif);font-size:21px;font-weight:700;color:var(--sage-dark);margin:2px 0;">${cfg.gift.number}</p>
+        <p style="font-size:12px;color:var(--muted);">a.n. ${cfg.gift.owner}</p>
+      </div>`;
+    giftToggle.addEventListener("click", () => {
+      const open = giftDrawer.classList.toggle("open");
+      giftToggle.textContent = open ? "Tutup Rekening" : "Kirim Tanda Kasih";
+    });
+    const copyBtn = $("copyAccBtn");
+    copyBtn.addEventListener("click", () => {
+      const text = String(cfg.gift.number || "");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Nomor rekening tersalin")).catch(() => showToast("Gagal menyalin"));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast("Nomor rekening tersalin"); } catch { showToast("Gagal menyalin"); }
+        ta.remove();
+      }
+    });
   }
-
-  function esc(v) {
-    return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  }
-
-  function renderWishes() {
-    $("wList").innerHTML = wishes
-      .map(
-        (w) => `
-        <div class="w-item">
-          <div class="w-top"><strong>${esc(w.name)}</strong><span class="w-badge">${esc(w.attendance)}</span></div>
-          <p>${esc(w.message)}</p>
-          <small>${esc(w.time || "Baru saja")}</small>
-        </div>`
-      )
-      .join("");
-  }
-  renderWishes();
-
-  if (!isDemo && cfg.rsvpEndpoint) {
-    fetch(cfg.rsvpEndpoint)
-      .then((r) => r.json())
-      .then((data) => {
-        if (Array.isArray(data) && data.length) {
-          wishes = [...data].reverse().map((row) => ({
-            name: row.Nama || row.name || "Tamu",
-            attendance: row.Kehadiran || row.attendance || "Hadir",
-            message: row.Ucapan || row.message || "",
-            time: row.Timestamp || row.time || "Baru saja"
-          })).filter((w) => w.message);
-          if (wishes.length) renderWishes();
-        }
-      })
-      .catch(() => {});
-  }
-
-  $("rsvpForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const entry = {
-      name: $("rName").value.trim(),
-      message: $("rMsg").value.trim(),
-      attendance: $("rAtt").value,
-      time: new Date().toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })
-    };
-    if (!entry.name || !entry.message) return;
-
-    wishes.unshift(entry);
-    try { localStorage.setItem(STORE, JSON.stringify(wishes)); } catch {}
-    renderWishes();
-    e.target.reset();
-    showToast(isDemo ? "Ucapan tersimpan (mode demo)" : "Ucapan terkirim");
-
-    if (!isDemo && cfg.rsvpEndpoint) {
-      try {
-        await fetch(cfg.rsvpEndpoint, {
-          method: "POST",
-          headers: { Accept: "application/json", "Content-Type": "application/json" },
-          body: JSON.stringify({
-            data: [{ Timestamp: entry.time, Nama: entry.name, Kehadiran: entry.attendance, Ucapan: entry.message }]
-          })
-        });
-      } catch {}
-    }
-  });
 })();
